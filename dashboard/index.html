@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard de Irrigação Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Adicionando um ícone de folha para o navegador -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌿</text></svg>">
+</head>
+<body>
+    <header class="main-header">
+        <h1>🌿 Sistema de Irrigação Inteligente</h1>
+    </header>
+
+    <main class="container">
+        <section class="controls">
+            <div class="control-group">
+                <label for="cropSelector">Cultura Ativa:</label>
+                <select id="cropSelector">
+                    <option value="">Carregando culturas...</option>
+                </select>
+            </div>
+            <button id="addCropBtn" class="btn btn-primary">+ Adicionar Nova Cultura</button>
+        </section>
+
+        <section class="status-grid">
+            <div class="card card-status">
+                <h2>Status Atual</h2>
+                <div class="info-item">
+                    <span class="info-label">Cultura:</span>
+                    <span class="info-value" id="statusCropName">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Umidade do Solo:</span>
+                    <span class="info-value" id="statusMoisture">-</span><span class="info-unit">%</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Última Leitura:</span>
+                    <span class="info-value" id="statusTime">-</span>
+                </div>
+            </div>
+            <div class="card card-irrigation">
+                <h2>Última Irrigação</h2>
+                <div class="info-item">
+                    <span class="info-label">Data/Hora:</span>
+                    <span class="info-value" id="irrigationTime">-</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Duração:</span>
+                    <span class="info-value" id="irrigationDuration">-</span><span class="info-unit">s</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Motivo:</span>
+                    <span class="info-value" id="irrigationReason">-</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="addCropForm" class="card card-form hidden">
+            <h2>Cadastrar Nova Cultura</h2>
+            <form id="newCropFormElement">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="cropName">Nome da Cultura</label>
+                        <input type="text" id="cropName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropMinMoisture">Umidade Mínima (%)</label>
+                        <input type="number" id="cropMinMoisture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropIdealMoisture">Umidade Ideal (%)</label>
+                        <input type="number" id="cropIdealMoisture" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropFrequency">Freq. de Verificação (horas)</label>
+                        <input type="number" id="cropFrequency" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cropDuration">Duração da Irrigação (segundos)</label>
+                        <input type="number" id="cropDuration" required>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success">Salvar Cultura</button>
+                    <button type="button" id="cancelAddCrop" class="btn btn-secondary">Cancelar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <p>&copy; 2024 - Sistema de Irrigação Inteligente</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
