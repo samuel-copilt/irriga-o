@@ -1,0 +1,14 @@
+[Unit]
+Description=Smart Irrigation System Service
+After=network.target
+
+[Service]
+User=pi
+Group=pi
+WorkingDirectory=/home/pi/smart_irrigation/backend
+# ExecStart usa o interpretador Python do ambiente virtual
+ExecStart=/home/pi/smart_irrigation/venv/bin/python app.py
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
